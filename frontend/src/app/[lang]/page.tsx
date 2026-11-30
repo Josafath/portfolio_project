@@ -8,6 +8,7 @@ import { Story } from "@/components/sections/Story";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getExperience, getMilestones, getProjects, getServices, getSocialLinks, getTechnologies } from "@/lib/api";
+import { SITE_URL } from "@/lib/site";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -22,8 +23,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     getSocialLinks(),
   ]);
 
+  // Tells Google the site's name (otherwise results show "Vercel") and who it belongs to
+  const structuredData = [
+    { "@context": "https://schema.org", "@type": "WebSite", name: "josafath.dev", alternateName: "Josafath Cerón", url: `${SITE_URL}/` },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Josafath Cerón",
+      jobTitle: dict.meta.title.split(" · ")[1],
+      url: `${SITE_URL}/${lang}`,
+      sameAs: socials.map((social) => social.url),
+    },
+  ];
+
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <Hero lang={lang} dict={dict} />
       <Story milestones={milestones} dict={dict} />
       <Experience jobs={jobs} technologies={technologies} projects={projects} lang={lang} dict={dict} />
