@@ -9,6 +9,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
+from .admin import reply_email
 from .models import ContactMessage, Experience, FailedLogin, Milestone, Project, Service, SocialLink, Technology
 
 
@@ -230,6 +231,36 @@ class ContactMessageAdminTests(APITestCase):
         self.message.save()
         html = unescape(self.client.get("/admin/portfolio/contactmessage/").content.decode())
         self.assertIn("subject=Re%3A+oferta+de+trabajo", html)
+
+
+class ReplyEmailTests(TestCase):
+    def test_project_reply_asks_about_the_chosen_service(self):
+        service = Service.objects.get(title_en="Desktop apps")
+        message = ContactMessage(name="Ana López", email="ana@example.com", message="Hola", service=service)
+        subject, body = reply_email(message)
+        self.assertEqual(subject, f"Re: {service.title_es}")
+        self.assertTrue(body.startswith("Hola Ana,"))
+        self.assertIn("¿En qué sistema se va a usar", body)
+        self.assertIn("¿Con qué presupuesto cuentas?", body)
+        self.assertTrue(body.endswith("> Hola"))
+
+    def test_every_seeded_service_has_its_own_questions(self):
+        for service in Service.objects.all():
+            _, body = reply_email(ContactMessage(name="Ana", message="Hola", service=service))
+            self.assertNotIn("¿Qué problema quieres resolver", body, service.title_en)
+
+    def test_project_without_service_asks_what_it_is(self):
+        _, body = reply_email(ContactMessage(name="Ana", message="Hola"))
+        self.assertIn("sobre tu proyecto", body)
+        self.assertIn("¿Qué problema quieres resolver", body)
+
+    def test_job_reply_asks_about_the_role_and_links_the_cv(self):
+        subject, body = reply_email(ContactMessage(name="Ana", message="Hola", kind=ContactMessage.Kind.JOB))
+        self.assertEqual(subject, "Re: oferta de trabajo")
+        self.assertIn("¿Es remoto, híbrido o presencial?", body)
+        self.assertIn("rango salarial", body)
+        self.assertIn("/cv/josafath-ceron-cv-es.pdf", body)
+        self.assertNotIn("presupuesto", body)
 
 
 class AdminLoginThrottleTests(TestCase):

@@ -17,6 +17,76 @@ from .models import (
     Technology,
 )
 
+SITE_URL = "https://josafath-dev.vercel.app"
+SIGNATURE = "Saludos,\nJosafath Cerón\njosafath-dev.vercel.app"
+
+# What each service needs to be quoted, keyed by its English title (the Spanish one reads better in the email)
+SERVICE_QUESTIONS = {
+    "Websites and landing pages": [
+        "¿Qué quieres que haga la gente al entrar: comprarte, escribirte, agendar una cita?",
+        "¿Ya tienes dominio, logo y textos, o hay que crearlos?",
+        "¿Hay algún sitio que te guste como referencia?",
+    ],
+    "Full web apps": [
+        "¿Quién la va a usar y qué es lo principal que tiene que poder hacer?",
+        "¿Necesita inicio de sesión, pagos o un panel de administración?",
+        "¿Ya hay algo hecho (diseño, un sistema actual, un Excel) o empezamos de cero?",
+    ],
+    "APIs and backends": [
+        "¿Qué app o sistema va a consumir la API?",
+        "¿Hay que conectarla con algo que ya existe (base de datos, pagos, otro servicio)?",
+        "¿Ya tienen servidor o hosting, o lo elegimos juntos?",
+    ],
+    "Desktop apps": [
+        "¿En qué sistema se va a usar: Windows, Mac o Linux?",
+        "¿Cuántas personas la usarían y necesita funcionar sin internet?",
+        "¿Hoy cómo lo resuelven: Excel, papel u otro programa?",
+    ],
+}
+UNKNOWN_SERVICE_QUESTIONS = [
+    "¿Qué problema quieres resolver y quién lo va a usar?",
+    "¿Lo imaginas como página web, sistema en línea o app de escritorio? Si no sabes, lo vemos juntos.",
+    "¿Ya hay algo hecho o empezamos de cero?",
+]
+
+
+def reply_email(message):
+    """Subject and body for the first reply: thanks, a few questions to scope the work, and the original message quoted."""
+    first_name = message.name.split()[0] if message.name.strip() else ""
+    if message.kind == ContactMessage.Kind.JOB:
+        subject = "Re: oferta de trabajo"
+        intro = ("Gracias por escribirme y por revisar mi portafolio. Me interesa conocer más de la vacante. "
+                 "Para ver si encajo, ¿me compartes estos datos?")
+        questions = [
+            "¿Qué empresa es y cuál es el puesto? Si tienes la descripción, me ayuda mucho.",
+            "¿Es remoto, híbrido o presencial? Si no es remoto, ¿en qué ciudad?",
+            "¿Con qué stack trabaja el equipo?",
+            "¿Cuál es el rango salarial y el tipo de contratación?",
+            "¿Cómo es el proceso (entrevistas, prueba técnica) y en qué tiempos?",
+        ]
+        closing = f"Te dejo mi CV por si lo necesitas: {SITE_URL}/cv/josafath-ceron-cv-es.pdf\n\nQuedo atento."
+    else:
+        if message.service:
+            subject = f"Re: {message.service.title_es}"
+            about = f"sobre «{message.service.title_es}»"
+        else:
+            subject = "Re: tu mensaje en mi portafolio"
+            about = "sobre tu proyecto"
+        intro = f"Gracias por escribirme {about}. Para darte una propuesta clara, cuéntame un poco más:"
+        specific = SERVICE_QUESTIONS.get(message.service.title_en, UNKNOWN_SERVICE_QUESTIONS) if message.service else UNKNOWN_SERVICE_QUESTIONS
+        questions = [
+            *specific,
+            "¿Para cuándo lo necesitas?",
+            "¿Con qué presupuesto cuentas? Con un rango me basta para proponerte algo realista.",
+        ]
+        closing = ("Con eso te preparo una propuesta con alcance, tiempos y costo. "
+                   "Si lo prefieres, también podemos agendar una llamada de 15 minutos.")
+    numbered = "\n".join(f"{n}. {question}" for n, question in enumerate(questions, start=1))
+    quoted = "\n".join(f"> {line}" for line in message.message.splitlines())
+    body = f"Hola {first_name},\n\n{intro}\n\n{numbered}\n\n{closing}\n\n{SIGNATURE}\n\n{quoted}"
+    return subject, body
+
+
 admin.site.site_header = "Portafolio · admin"
 admin.site.site_title = "Portafolio"
 admin.site.login_form = ThrottledAdminAuthenticationForm
@@ -95,14 +165,7 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
     @admin.display(description="Responder")
     def reply(self, obj):
-        if obj.kind == ContactMessage.Kind.JOB:
-            subject = "Re: oferta de trabajo"
-        elif obj.service:
-            subject = f"Re: {obj.service.title_es}"
-        else:
-            subject = "Re: tu mensaje en mi portafolio"
-        quoted = "\n".join(f"> {line}" for line in obj.message.splitlines())
-        body = f"Hola {obj.name},\n\n\n\n{quoted}"
+        subject, body = reply_email(obj)
         # Gmail's compose window in the configured account; any mail app otherwise
         if settings.CONTACT_REPLY_GMAIL:
             query = {"view": "cm", "fs": "1", "authuser": settings.CONTACT_REPLY_GMAIL, "to": obj.email, "su": subject, "body": body}
