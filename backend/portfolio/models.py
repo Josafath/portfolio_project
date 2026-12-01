@@ -185,6 +185,7 @@ class ContactMessage(models.Model):
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.PROJECT)
     name = models.CharField(max_length=120)
     email = models.EmailField()
+    phone = models.CharField("WhatsApp", max_length=30, blank=True)
     service = models.ForeignKey(Service, on_delete=models.SET_NULL, null=True, blank=True, related_name="messages")
     message = models.TextField(max_length=2000)
     created_at = models.DateTimeField(auto_now_add=True)

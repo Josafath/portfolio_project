@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
-from .admin import reply_email
+from .admin import reply_email, whatsapp_greeting
 from .models import ContactMessage, Experience, FailedLogin, Milestone, Project, Service, SocialLink, Technology
 
 
@@ -261,6 +261,49 @@ class ReplyEmailTests(TestCase):
         self.assertIn("rango salarial", body)
         self.assertIn("/cv/josafath-ceron-cv-es.pdf", body)
         self.assertNotIn("presupuesto", body)
+
+
+class ContactPhoneTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+
+    def post(self, **fields):
+        data = {"kind": "project", "name": "Ana", "email": "ana@example.com", "message": "Hola", **fields}
+        return self.client.post("/api/messages/", data, format="json", HTTP_ACCEPT_LANGUAGE="es")
+
+    def test_phone_is_optional(self):
+        self.assertEqual(self.post().status_code, 201)
+        self.assertEqual(ContactMessage.objects.get().phone, "")
+
+    def test_phone_is_saved_and_checked(self):
+        self.assertEqual(self.post(phone=" 55 1234 5678 ").status_code, 201)
+        self.assertEqual(ContactMessage.objects.get().phone, "55 1234 5678")
+        self.assertEqual(self.post(phone="123").json()["phone"], ["Escribe tu número a 10 dígitos, o con lada si es de otro país."])
+
+
+class WhatsappGreetingTests(TestCase):
+    def test_project_greeting_asks_about_the_service(self):
+        service = Service.objects.get(title_en="Desktop apps")
+        text = whatsapp_greeting(ContactMessage(name="Ana López", message="Hola", service=service))
+        self.assertTrue(text.startswith("¡Hola Ana! Soy Josafath Cerón"))
+        self.assertIn(f"sobre «{service.title_es}»", text)
+        self.assertIn("¿En qué sistema se va a usar", text)
+        self.assertIn("presupuesto", text)
+
+    def test_job_greeting_asks_about_the_role(self):
+        text = whatsapp_greeting(ContactMessage(name="Ana", message="Hola", kind=ContactMessage.Kind.JOB))
+        self.assertIn("una vacante", text)
+        self.assertIn("¿Cuál es el rango salarial?", text)
+        self.assertIn("/cv/josafath-ceron-cv-es.pdf", text)
+
+    @override_settings(CONTACT_REPLY_GMAIL="")
+    def test_admin_shows_the_button_only_with_a_phone(self):
+        user = User.objects.create_superuser("admin", password="test-only-password")
+        self.client.force_login(user)
+        ContactMessage.objects.create(name="Ana", email="ana@example.com", message="Hola", phone="55 1234 5678")
+        ContactMessage.objects.create(name="Beto", email="beto@example.com", message="Hola")
+        html = self.client.get("/admin/portfolio/contactmessage/").content.decode()
+        self.assertEqual(html.count('href="https://wa.me/525512345678?text='), 1)
 
 
 class AdminLoginThrottleTests(TestCase):

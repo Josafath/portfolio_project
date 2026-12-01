@@ -22,7 +22,7 @@ Responses are cached by Vercel's CDN for 5 minutes, so an edit in the admin can 
 | GET | `/api/technologies/` | The stack: technologies with a `category`, and the slugs of the projects that use each one |
 | GET | `/api/services/` | What can be hired, with the slugs of projects that prove it |
 | GET | `/api/socials/` | Social links. `?category=dev` or `?category=personal` for one group |
-| POST | `/api/messages/` | Contact form: `name`, `email`, `message`, `kind` (`project` by default, or `job`), optional `service` (id, ignored for `job`) |
+| POST | `/api/messages/` | Contact form: `name`, `email`, `message`, `kind` (`project` by default, or `job`), optional `phone` (WhatsApp, 10 to 15 digits) and `service` (id, ignored for `job`) |
 
 The contact endpoint only accepts POST, so messages can't be read through the API: they are read in the admin.
 Its validation errors come in the request's `Accept-Language` (`es` or `en`).

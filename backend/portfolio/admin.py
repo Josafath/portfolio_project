@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -87,6 +88,28 @@ def reply_email(message):
     return subject, body
 
 
+def whatsapp_greeting(message):
+    """A shorter first message for WhatsApp: who's writing, why, and the questions that matter most."""
+    first_name = message.name.split()[0] if message.name.strip() else ""
+    if message.kind == ContactMessage.Kind.JOB:
+        intro = "Vi tu mensaje en mi portafolio sobre una vacante y me interesa saber más. ¿Me cuentas?"
+        questions = [
+            "¿Qué empresa es y cuál es el puesto?",
+            "¿Es remoto, híbrido o presencial?",
+            "¿Cuál es el rango salarial?",
+            "¿Cómo sigue el proceso?",
+        ]
+        closing = f"Mi CV está aquí: {SITE_URL}/cv/josafath-ceron-cv-es.pdf"
+    else:
+        about = f"sobre «{message.service.title_es}»" if message.service else "sobre tu proyecto"
+        intro = f"Vi tu mensaje en mi portafolio {about}. Para darte una propuesta clara, cuéntame:"
+        specific = SERVICE_QUESTIONS.get(message.service.title_en, UNKNOWN_SERVICE_QUESTIONS) if message.service else UNKNOWN_SERVICE_QUESTIONS
+        questions = [*specific[:2], "¿Para cuándo lo necesitas?", "¿Con qué presupuesto cuentas? Con un rango me basta."]
+        closing = "Con eso te armo una propuesta. Si prefieres, hacemos una llamada corta."
+    numbered = [f"{n}. {question}" for n, question in enumerate(questions, start=1)]
+    return "\n".join([f"¡Hola {first_name}! Soy Josafath Cerón 👋", "", intro, *numbered, "", closing])
+
+
 admin.site.site_header = "Portafolio · admin"
 admin.site.site_title = "Portafolio"
 admin.site.login_form = ThrottledAdminAuthenticationForm
@@ -154,14 +177,25 @@ class SocialLinkAdmin(admin.ModelAdmin):
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ("name", "email", "kind", "service", "created_at", "is_read", "reply")
+    list_display = ("name", "email", "kind", "service", "created_at", "is_read", "whatsapp", "reply")
     list_filter = ("is_read", "kind", "service")
     search_fields = ("name", "email", "message")
-    readonly_fields = ("reply", "kind", "name", "email", "service", "message", "created_at")
+    readonly_fields = ("whatsapp", "reply", "kind", "name", "email", "phone", "service", "message", "created_at")
     actions = ("mark_as_read",)
 
     def has_add_permission(self, request):
         return False
+
+    @admin.display(description="WhatsApp")
+    def whatsapp(self, obj):
+        digits = re.sub(r"\D", "", obj.phone)
+        if not digits:
+            return "—"
+        # A 10-digit number is Mexican: WhatsApp needs the country code
+        if len(digits) == 10:
+            digits = f"52{digits}"
+        url = f"https://wa.me/{digits}?{urlencode({'text': whatsapp_greeting(obj)})}"
+        return format_html('<a class="button" href="{}" target="_blank" rel="noopener">WhatsApp ↗</a>', url)
 
     @admin.display(description="Responder")
     def reply(self, obj):

@@ -9,7 +9,7 @@ import { PICK_JOB_EVENT, PICK_SERVICE_EVENT } from "./PickServiceButton";
 
 type Status = "idle" | "sending" | "sent" | "invalid" | "throttled" | "network";
 type Kind = "project" | "job";
-type FieldErrors = Partial<Record<"kind" | "name" | "email" | "message" | "service", string[]>>;
+type FieldErrors = Partial<Record<"kind" | "name" | "email" | "phone" | "message" | "service", string[]>>;
 
 const field =
   "w-full rounded-xl border border-line bg-surface px-4 py-3 text-fg placeholder:text-muted/70 transition focus:border-accent focus:outline-none aria-invalid:border-red-500";
@@ -106,6 +106,9 @@ export function ContactForm({ services, lang, dict }: { services: Service[]; lan
           <input id="contact-email" name="email" type="email" required autoComplete="email" aria-invalid={!!errors.email} className={field} />
         </Field>
       </div>
+      <Field id="contact-phone" label={t.phone} errors={errors.phone}>
+        <input id="contact-phone" name="phone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" aria-invalid={!!errors.phone} className={field} />
+      </Field>
       {kind === "project" && (
         <Field id="contact-service" label={t.service} errors={errors.service}>
           <select id="contact-service" name="service" value={service} onChange={(e) => setService(e.target.value)} className={field}>
