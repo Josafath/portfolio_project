@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Experience as Job, Project, Technology, TechnologyCategory } from "@/lib/api";
+import { localePath } from "@/lib/site";
 import { PickJobButton } from "./PickServiceButton";
 
 const categoryOrder: TechnologyCategory[] = ["language", "backend", "frontend", "data", "desktop", "tools"];
@@ -84,7 +85,7 @@ export function Experience({
             </dl>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <PickJobButton>{t.cta} →</PickJobButton>
-              <Link href={`/${lang}#projects`} className="font-mono text-[0.85rem] text-muted hover:text-fg">
+              <Link href={`${localePath(lang)}#projects`} className="font-mono text-[0.85rem] text-muted hover:text-fg">
                 {dict.hero.ctaProjects} ↓
               </Link>
             </div>

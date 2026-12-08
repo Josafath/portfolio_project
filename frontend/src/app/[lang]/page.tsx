@@ -8,7 +8,7 @@ import { Story } from "@/components/sections/Story";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getExperience, getMilestones, getProjects, getServices, getSocialLinks, getTechnologies } from "@/lib/api";
-import { SITE_URL } from "@/lib/site";
+import { localePath, SITE_URL } from "@/lib/site";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       "@type": "Person",
       name: "Josafath Cerón",
       jobTitle: dict.meta.title.split(" · ")[1],
-      url: `${SITE_URL}/${lang}`,
+      url: `${SITE_URL}${localePath(lang)}`,
       sameAs: socials.map((social) => social.url),
     },
   ];

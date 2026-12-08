@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { localePath } from "@/lib/site";
 import { cvUrl } from "@/lib/cv";
 import { ArrowIcon, MagneticLink } from "../MagneticLink";
 import { Typewriter } from "../Typewriter";
@@ -33,7 +34,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </div>
           <div className="flex flex-col items-start gap-5 md:items-end">
             <div className="flex flex-wrap gap-3">
-              <MagneticLink href={`/${lang}#projects`}>
+              <MagneticLink href={`${localePath(lang)}#projects`}>
                 {t.ctaProjects}
                 <ArrowIcon />
               </MagneticLink>
@@ -42,11 +43,11 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   {t.ctaCv}
                 </MagneticLink>
               ) : (
-                <MagneticLink href={`/${lang}#experience`} variant="ghost">
+                <MagneticLink href={`${localePath(lang)}#experience`} variant="ghost">
                   {t.ctaExperience}
                 </MagneticLink>
               )}
-              <MagneticLink href={`/${lang}#contact`} variant="ghost">
+              <MagneticLink href={`${localePath(lang)}#contact`} variant="ghost">
                 {t.ctaIdea}
               </MagneticLink>
             </div>

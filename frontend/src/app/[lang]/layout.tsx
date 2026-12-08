@@ -8,7 +8,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { alternatesFor, SITE_URL } from "@/lib/site";
+import { alternatesFor, localePath, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["400", "600", "800"] });
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       type: "website",
       siteName: "Josafath Cerón",
       locale: lang === "es" ? "es_MX" : "en_US",
-      url: `/${lang}`,
+      url: localePath(lang),
       title: dict.meta.title,
       description: dict.meta.description,
     },

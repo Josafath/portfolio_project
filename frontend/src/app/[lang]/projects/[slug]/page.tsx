@@ -7,7 +7,7 @@ import { ProjectLinks, repoPath } from "@/components/project-utils";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getProject, getProjects } from "@/lib/api";
-import { alternatesFor } from "@/lib/site";
+import { alternatesFor, localePath } from "@/lib/site";
 
 export async function generateStaticParams() {
   const lang = await rootLang();
@@ -29,7 +29,7 @@ export async function generateMetadata(
     description: project.tagline,
     alternates: alternatesFor(lang, path),
     // Keeps the layout's site name, locale and preview image
-    openGraph: { ...(await parent).openGraph, title: project.name, description: project.tagline, url: `/${lang}${path}` },
+    openGraph: { ...(await parent).openGraph, title: project.name, description: project.tagline, url: localePath(lang, path) },
   };
 }
 
@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   return (
     <main className="pt-[clamp(32px,6vw,64px)] pb-[clamp(64px,10vw,120px)]">
       <article data-scene="project" data-scene-text={latest} data-scene-align="center" className="wrap">
-        <Link href={`/${lang}#projects`} className="font-mono text-[0.82rem] text-muted hover:text-accent">
+        <Link href={`${localePath(lang)}#projects`} className="font-mono text-[0.82rem] text-muted hover:text-accent">
           ← {t.back}
         </Link>
 

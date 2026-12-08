@@ -17,6 +17,18 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The Spanish home is served at "/" itself: Google only reads the site's icon and name from "/",
+  // and a redirect there left results with a blank globe and "Vercel". English is one click away.
+  if (pathname === "/") {
+    request.nextUrl.pathname = `/${defaultLocale}`;
+    return NextResponse.rewrite(request.nextUrl);
+  }
+  if (pathname === `/${defaultLocale}`) {
+    request.nextUrl.pathname = "/";
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+
   const hasPrefix = locales.some((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`));
   if (hasPrefix) return;
 
