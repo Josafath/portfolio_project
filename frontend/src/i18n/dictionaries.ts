@@ -2,18 +2,19 @@ import type { Locale } from "./config";
 
 const es = {
   meta: {
-    title: "Josafath Cerón · Desarrollador",
+    title: "Josafath Cerón · Ingeniero de software backend",
     description:
-      "Portafolio de Josafath Cerón: apps web, APIs y apps de escritorio. Cada proyecto muestra su v1 y su v2 para que se vea el avance.",
+      "Josafath Cerón, ingeniero de software backend: APIs, bases de datos, rendimiento y diseño de sistemas, desde primeros principios. Cada proyecto muestra su v1 y su v2.",
+    topics: ["Desarrollo backend", "Diseño de sistemas", "APIs REST", "Django", "Bases de datos", "Gestión de memoria", "Rendimiento de software"],
   },
   nav: { story: "Historia", experience: "Experiencia", projects: "Proyectos", services: "Servicios", contact: "Contacto" },
   theme: { toggle: "Cambiar entre modo claro y oscuro" },
   language: { label: "Idioma", switchTo: "English", switchToShort: "EN" },
   hero: {
-    pill: "Josafath Cerón · desarrollador",
+    pill: "Josafath Cerón · ingeniero backend",
     rolePrefix: "Construyo",
-    roles: ["APIs REST con Django", "apps web con React", "apps de escritorio en Java", "tu próxima idea"],
-    lede: "Del primer juego en Python en 2020 a apps web, APIs y reconocimiento facial. Aquí cada proyecto muestra su v1 y su v2, para que se note cuánto he avanzado.",
+    roles: ["backends con Django y PHP", "APIs REST bien diseñadas", "bases de datos eficientes", "tu próxima idea"],
+    lede: "Ingeniería de software desde primeros principios: memoria, estructuras de datos, backend y diseño de sistemas. Aquí cada proyecto muestra su v1 y su v2, para que se note cómo pienso y cuánto he avanzado.",
     ctaProjects: "Ver proyectos",
     ctaIdea: "Tengo una idea",
     ctaCv: "Descargar CV",
@@ -95,18 +96,19 @@ export type Dictionary = typeof es;
 
 const en: Dictionary = {
   meta: {
-    title: "Josafath Cerón · Developer",
+    title: "Josafath Cerón · Backend Software Engineer",
     description:
-      "Josafath Cerón's portfolio: web apps, APIs and desktop apps. Every project shows its v1 and its v2, so the progress is visible.",
+      "Josafath Cerón, backend software engineer: APIs, databases, performance and system design, from first principles. Every project shows its v1 and its v2.",
+    topics: ["Backend development", "System design", "REST APIs", "Django", "Databases", "Memory management", "Software performance"],
   },
   nav: { story: "Story", experience: "Experience", projects: "Projects", services: "Services", contact: "Contact" },
   theme: { toggle: "Switch between light and dark mode" },
   language: { label: "Language", switchTo: "Español", switchToShort: "ES" },
   hero: {
-    pill: "Josafath Cerón · developer",
+    pill: "Josafath Cerón · backend engineer",
     rolePrefix: "I build",
-    roles: ["REST APIs with Django", "web apps with React", "desktop apps in Java", "your next idea"],
-    lede: "From a first Python game in 2020 to web apps, APIs and face recognition. Every project here shows its v1 and its v2, so you can see how far I've come.",
+    roles: ["backends with Django and PHP", "well-designed REST APIs", "efficient databases", "your next idea"],
+    lede: "Software engineering from first principles: memory, data structures, backend and system design. Every project here shows its v1 and its v2, so you can see how I think and how far I've come.",
     ctaProjects: "See projects",
     ctaIdea: "I have an idea",
     ctaCv: "Download CV",

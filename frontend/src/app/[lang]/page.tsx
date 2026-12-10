@@ -31,6 +31,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       "@type": "Person",
       name: "Josafath Cerón",
       jobTitle: dict.meta.title.split(" · ")[1],
+      description: dict.meta.description,
+      knowsAbout: dict.meta.topics,
       url: `${SITE_URL}${localePath(lang)}`,
       sameAs: socials.map((social) => social.url),
     },
