@@ -2,19 +2,19 @@ import type { Locale } from "./config";
 
 const es = {
   meta: {
-    title: "Josafath Cerón · Ingeniero de software backend",
+    title: "Josafath Cerón · Software Engineer",
     description:
-      "Josafath Cerón, ingeniero de software backend: APIs, bases de datos, rendimiento y diseño de sistemas, desde primeros principios. Cada proyecto muestra su v1 y su v2.",
-    topics: ["Desarrollo backend", "Diseño de sistemas", "APIs REST", "Django", "Bases de datos", "Gestión de memoria", "Rendimiento de software"],
+      "Josafath Cerón, software engineer: backends, APIs y bases de datos para negocios. Aprendo IA y diseño de sistemas para dar mejores soluciones, y comparto lo que aprendo.",
+    topics: ["Ingeniería de software", "Desarrollo backend", "APIs REST", "Django", "Bases de datos", "Inteligencia artificial aplicada", "Procesos de negocio"],
   },
   nav: { story: "Historia", experience: "Experiencia", projects: "Proyectos", services: "Servicios", contact: "Contacto" },
   theme: { toggle: "Cambiar entre modo claro y oscuro" },
   language: { label: "Idioma", switchTo: "English", switchToShort: "EN" },
   hero: {
-    pill: "Josafath Cerón · ingeniero backend",
+    pill: "Josafath Cerón · software engineer",
     rolePrefix: "Construyo",
-    roles: ["backends con Django y PHP", "APIs REST bien diseñadas", "bases de datos eficientes", "tu próxima idea"],
-    lede: "Ingeniería de software desde primeros principios: memoria, estructuras de datos, backend y diseño de sistemas. Aquí cada proyecto muestra su v1 y su v2, para que se note cómo pienso y cuánto he avanzado.",
+    roles: ["backends con Django y PHP", "APIs REST bien diseñadas", "sistemas para tu negocio", "tu próxima idea"],
+    lede: "Construyo software entendiendo cómo opera una empresa: sus procesos, sus reglas y su negocio. Hoy aprendo IA y diseño de sistemas para dar mejores soluciones a mis clientes, y lo comparto enseñando. Aquí cada proyecto muestra su v1 y su v2.",
     ctaProjects: "Ver proyectos",
     ctaIdea: "Tengo una idea",
     ctaCv: "Descargar CV",
@@ -96,19 +96,19 @@ export type Dictionary = typeof es;
 
 const en: Dictionary = {
   meta: {
-    title: "Josafath Cerón · Backend Software Engineer",
+    title: "Josafath Cerón · Software Engineer",
     description:
-      "Josafath Cerón, backend software engineer: APIs, databases, performance and system design, from first principles. Every project shows its v1 and its v2.",
-    topics: ["Backend development", "System design", "REST APIs", "Django", "Databases", "Memory management", "Software performance"],
+      "Josafath Cerón, software engineer: backends, APIs and databases for businesses. Learning AI and system design to deliver better solutions, and sharing what I learn.",
+    topics: ["Software engineering", "Backend development", "REST APIs", "Django", "Databases", "Applied artificial intelligence", "Business processes"],
   },
   nav: { story: "Story", experience: "Experience", projects: "Projects", services: "Services", contact: "Contact" },
   theme: { toggle: "Switch between light and dark mode" },
   language: { label: "Language", switchTo: "Español", switchToShort: "ES" },
   hero: {
-    pill: "Josafath Cerón · backend engineer",
+    pill: "Josafath Cerón · software engineer",
     rolePrefix: "I build",
-    roles: ["backends with Django and PHP", "well-designed REST APIs", "efficient databases", "your next idea"],
-    lede: "Software engineering from first principles: memory, data structures, backend and system design. Every project here shows its v1 and its v2, so you can see how I think and how far I've come.",
+    roles: ["backends with Django and PHP", "well-designed REST APIs", "systems for your business", "your next idea"],
+    lede: "I build software by understanding how a company runs: its processes, its rules and its business. Right now I'm learning AI and system design to bring better solutions to my clients, and I share it by teaching. Every project here shows its v1 and its v2.",
     ctaProjects: "See projects",
     ctaIdea: "I have an idea",
     ctaCv: "Download CV",
