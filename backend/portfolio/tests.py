@@ -102,12 +102,19 @@ class ContentApiTests(APITestCase):
 
 
 class ExperienceApiTests(APITestCase):
-    def test_seeded_job_comes_from_the_cv(self):
+    def test_seeded_jobs_are_the_company_and_freelance(self):
         jobs = self.client.get("/api/experience/?lang=en").json()
         self.assertEqual([(j["company"], j["role"], j["start"], j["end"]) for j in jobs],
-                         [("Universo de Fragancias", "Junior Software Developer", "2026-02-01", None)])
-        self.assertEqual(len(jobs[0]["highlights"]), 4)
+                         [("Universo de Fragancias", "Junior Software Developer", "2026-02-01", None),
+                          ("Freelance projects", "Web developer", "2026-11-01", None)])
+        self.assertEqual(len(jobs[0]["highlights"]), 7)
         self.assertIn("Tiendanube API", jobs[0]["technologies"])
+        self.assertIn("Django REST Framework", jobs[1]["technologies"])
+
+    def test_job_highlights_name_no_clients(self):
+        text = " ".join(h for j in self.client.get("/api/experience/").json() for h in j["highlights"])
+        for name in ("udfstore", "Fátima", "Pedro", "Rachelle", "Sams", "Néstor"):
+            self.assertNotIn(name, text)
 
 
 class ExperienceFieldsTests(APITestCase):
