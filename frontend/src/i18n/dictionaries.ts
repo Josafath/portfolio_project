@@ -4,7 +4,7 @@ const es = {
   meta: {
     title: "Josafath Cerón · Software Engineer",
     description:
-      "Josafath Cerón, software engineer: backends, APIs y bases de datos para negocios. Aprendo IA y diseño de sistemas para dar mejores soluciones, y comparto lo que aprendo.",
+      "Josafath Cerón, software engineer: construyo backends y apps web para negocios, y aprendo lo que cada proyecto pida. Hoy aprendo IA y diseño de sistemas, y lo comparto enseñando.",
     topics: ["Ingeniería de software", "Desarrollo backend", "APIs REST", "Django", "Bases de datos", "Inteligencia artificial aplicada", "Procesos de negocio"],
   },
   nav: { story: "Historia", experience: "Experiencia", projects: "Proyectos", services: "Servicios", contact: "Contacto" },
@@ -13,8 +13,8 @@ const es = {
   hero: {
     pill: "Josafath Cerón · software engineer",
     rolePrefix: "Construyo",
-    roles: ["backends con Django y PHP", "APIs REST bien diseñadas", "sistemas para tu negocio", "tu próxima idea"],
-    lede: "Construyo software entendiendo cómo opera una empresa: sus procesos, sus reglas y su negocio. Hoy aprendo IA y diseño de sistemas para dar mejores soluciones a mis clientes, y lo comparto enseñando. Aquí cada proyecto muestra su v1 y su v2.",
+    roles: ["backends con Django y PHP", "apps web completas", "sistemas para tu negocio", "lo que aún no sé hacer", "tu próxima idea"],
+    lede: "Casi todos mis proyectos los empecé sin saber cómo hacerlos y los terminé aprendiendo; su v1 y su v2 lo muestran. Me interesa cómo opera una empresa: sus procesos, sus reglas y su negocio. Hoy aprendo IA y diseño de sistemas para dar mejores soluciones, y lo comparto enseñando.",
     ctaProjects: "Ver proyectos",
     ctaIdea: "Tengo una idea",
     ctaCv: "Descargar CV",
@@ -98,7 +98,7 @@ const en: Dictionary = {
   meta: {
     title: "Josafath Cerón · Software Engineer",
     description:
-      "Josafath Cerón, software engineer: backends, APIs and databases for businesses. Learning AI and system design to deliver better solutions, and sharing what I learn.",
+      "Josafath Cerón, software engineer: I build backends and web apps for businesses, and I learn whatever each project needs. Right now: AI and system design, shared by teaching.",
     topics: ["Software engineering", "Backend development", "REST APIs", "Django", "Databases", "Applied artificial intelligence", "Business processes"],
   },
   nav: { story: "Story", experience: "Experience", projects: "Projects", services: "Services", contact: "Contact" },
@@ -107,8 +107,8 @@ const en: Dictionary = {
   hero: {
     pill: "Josafath Cerón · software engineer",
     rolePrefix: "I build",
-    roles: ["backends with Django and PHP", "well-designed REST APIs", "systems for your business", "your next idea"],
-    lede: "I build software by understanding how a company runs: its processes, its rules and its business. Right now I'm learning AI and system design to bring better solutions to my clients, and I share it by teaching. Every project here shows its v1 and its v2.",
+    roles: ["backends with Django and PHP", "complete web apps", "systems for your business", "what I don't know how to do yet", "your next idea"],
+    lede: "I started almost every project without knowing how to build it, and finished it by learning; its v1 and v2 show it. I care about how a company runs: its processes, its rules and its business. Right now I'm learning AI and system design to bring better solutions, and I share it by teaching.",
     ctaProjects: "See projects",
     ctaIdea: "I have an idea",
     ctaCv: "Download CV",
