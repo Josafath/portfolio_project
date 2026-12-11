@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HashLink } from "../HashLink";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Experience as Job, Project, Technology, TechnologyCategory } from "@/lib/api";
@@ -85,9 +85,9 @@ export function Experience({
             </dl>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <PickJobButton>{t.cta} →</PickJobButton>
-              <Link href={`${localePath(lang)}#projects`} className="font-mono text-[0.85rem] text-muted hover:text-fg">
+              <HashLink href={`${localePath(lang)}#projects`} className="font-mono text-[0.85rem] text-muted hover:text-fg">
                 {dict.hero.ctaProjects} ↓
-              </Link>
+              </HashLink>
             </div>
           </div>
         </div>

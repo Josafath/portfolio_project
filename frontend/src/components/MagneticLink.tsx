@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import type Link from "next/link";
+import { HashLink } from "./HashLink";
 import { useRef } from "react";
 
 type Props = React.ComponentProps<typeof Link> & { variant?: "primary" | "ghost" };
@@ -22,7 +23,7 @@ export function MagneticLink({ variant = "primary", className = "", children, ..
   }
 
   return (
-    <Link
+    <HashLink
       ref={ref}
       onPointerMove={move}
       onPointerLeave={() => ref.current && (ref.current.style.translate = "")}
@@ -30,7 +31,7 @@ export function MagneticLink({ variant = "primary", className = "", children, ..
       {...props}
     >
       {children}
-    </Link>
+    </HashLink>
   );
 }
 
