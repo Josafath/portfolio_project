@@ -33,27 +33,30 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <p className="mt-3.5 max-w-[56ch] text-muted">{t.lede}</p>
           </div>
           <div className="flex flex-col items-start gap-5 md:items-end">
-            <div className="flex flex-wrap gap-3">
-              <MagneticLink href={`${localePath(lang)}#projects`}>
+            <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap">
+              <MagneticLink href={`${localePath(lang)}#projects`} className="col-span-2 justify-center sm:col-span-1">
                 {t.ctaProjects}
                 <ArrowIcon />
               </MagneticLink>
               {cv ? (
-                <MagneticLink href={cv} variant="ghost" download prefetch={false}>
+                <MagneticLink href={cv} variant="ghost" download prefetch={false} className="justify-center">
                   {t.ctaCv}
                 </MagneticLink>
               ) : (
-                <MagneticLink href={`${localePath(lang)}#experience`} variant="ghost">
+                <MagneticLink href={`${localePath(lang)}#experience`} variant="ghost" className="justify-center">
                   {t.ctaExperience}
                 </MagneticLink>
               )}
-              <MagneticLink href={`${localePath(lang)}#contact`} variant="ghost">
+              <MagneticLink href={`${localePath(lang)}#contact`} variant="ghost" className="justify-center">
                 {t.ctaIdea}
               </MagneticLink>
             </div>
             <a href="#story" className="inline-flex items-center gap-3 font-mono text-[0.76rem] tracking-wide text-muted">
               <span className="cue-line relative h-9 w-px overflow-hidden bg-line" />
-              {t.cue}
+              <span>
+                {t.cue}
+                <span className="hidden pointer-fine:inline"> · {t.cueHover}</span>
+              </span>
             </a>
           </div>
         </FadeOnScroll>

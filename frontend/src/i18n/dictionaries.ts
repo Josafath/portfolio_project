@@ -19,7 +19,8 @@ const es = {
     ctaIdea: "Tengo una idea",
     ctaCv: "Descargar CV",
     ctaExperience: "Ver experiencia",
-    cue: "Baja para ver mi historia · pasa el cursor sobre el nombre",
+    cue: "Baja para ver mi historia",
+    cueHover: "pasa el cursor sobre el nombre",
   },
   story: { eyebrow: "Historia", title: "Cómo he ido avanzando" },
   experience: {
@@ -113,7 +114,8 @@ const en: Dictionary = {
     ctaIdea: "I have an idea",
     ctaCv: "Download CV",
     ctaExperience: "See experience",
-    cue: "Scroll for my story · hover over the name",
+    cue: "Scroll for my story",
+    cueHover: "hover over the name",
   },
   story: { eyebrow: "Story", title: "How I got here" },
   experience: {
